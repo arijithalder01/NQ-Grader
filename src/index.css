@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0913;
+  --color-panel: #141021;
+  --color-panel2: #1b1430;
+  --color-line: #2a2145;
+  --color-vio: #9061ff;
+  --color-vio-soft: #b49aff;
+  --color-vio-deep: #5a2fd6;
+  --color-mint: #41e39a;
+  --color-amber: #ffb454;
+  --color-coral: #ff5d73;
+  --color-fog: #efeafb;
+  --color-muted: #9c93bc;
+
+  --font-display: "Bricolage Grotesque", "Manrope", sans-serif;
+  --font-body: "Manrope", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fog);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 92px;
+}
+
+::selection {
+  background: rgba(144, 97, 255, 0.45);
+  color: var(--color-fog);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- ambient layers ---------- */
+
+.chart-grid {
+  background-image:
+    linear-gradient(rgba(144, 97, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(144, 97, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(640px 420px at 78% 12%, rgba(144, 97, 255, 0.17), transparent 70%),
+    radial-gradient(520px 380px at 8% 78%, rgba(90, 47, 214, 0.14), transparent 70%);
+}
+
+.noise-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+/* ---------- ticker marquee ---------- */
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.2, 0.65, 0.3, 1),
+    transform 0.75s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------- micro animations ---------- */
+
+@keyframes grade-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.grade-pop {
+  animation: grade-pop 0.45s cubic-bezier(0.2, 0.7, 0.3, 1.15) both;
+}
+
+@keyframes price-pop {
+  0% {
+    opacity: 0.2;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.price-pop {
+  animation: price-pop 0.4s ease-out both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(65, 227, 154, 0.5);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 5px rgba(65, 227, 154, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes candle-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.candle-rise {
+  transform-origin: bottom;
+  animation: candle-rise 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-swap {
+  animation: fade-swap 0.5s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@keyframes dash-drift {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.dash-drift {
+  animation: dash-drift 1.6s linear infinite;
+}
+
+/* ---------- forms ---------- */
+
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--color-vio);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
